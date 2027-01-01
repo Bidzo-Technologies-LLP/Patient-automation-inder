@@ -1,6 +1,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const csv = require('csv-parser');
+const config = require('../config');
 
 function readCSV() {
   return new Promise((resolve) => {
@@ -39,8 +40,8 @@ function readCSV() {
 
   const page1 = await popupPromise;
 
-  await page1.getByRole('textbox', { name: 'Username' }).fill('horizondemo');
-  await page1.getByRole('textbox', { name: 'Password' }).fill('Horizonrs234$');
+  await page1.getByRole('textbox', { name: 'Username' }).fill(config.officeAllyUsername);
+  await page1.getByRole('textbox', { name: 'Password' }).fill(config.officeAllyPassword);
   await page1.getByRole('button', { name: 'Continue' }).click();
 
   await page1.waitForTimeout(10000);

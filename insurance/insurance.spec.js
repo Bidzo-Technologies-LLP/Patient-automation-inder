@@ -1,6 +1,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const csv = require('csv-parser');
+const config = require('../config');
 
 function readCSV() {
 
@@ -54,11 +55,11 @@ function readCSV() {
   // LOGIN
   await page1.getByRole('textbox', {
     name: 'Username'
-  }).fill('horizondemo');
+  }).fill(config.officeAllyUsername);
 
   await page1.getByRole('textbox', {
     name: 'Password'
-  }).fill('Horizonrs234$');
+  }).fill(config.officeAllyPassword);
 
   await page1.getByRole('button', {
     name: 'Continue'
